@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "lbe-example.slnx"
+    "dotnet.defaultSolution": "example-lbe.slnx"
 }
