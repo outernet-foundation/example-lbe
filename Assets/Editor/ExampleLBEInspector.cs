@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using ObserveThing;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     [CustomEditor(typeof(ExampleLBE))]
     public class ExampleLBEInspector : Editor

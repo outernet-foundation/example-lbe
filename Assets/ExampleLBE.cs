@@ -1,24 +1,34 @@
 using System;
-using FofX.Stateful;
-using ObserveThing;
-using Outernet.LBEToolkit.Localization;
-using UnityEngine;
-using Placeframe.Core;
-using Cysharp.Threading.Tasks;
 using System.Linq;
-using Placeframe.Auth;
-using System.Threading;
-using Outernet.LBEToolkit.StateSynchronization;
-using Unity.Mathematics;
-using Nessle;
-
-using static Nessle.Props;
-using PlaceframeApiClient.Api;
 using System.Net.Http;
-using PlaceframeApiClient.Client;
+using System.Threading;
+
+using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Outernet.LBEToolkit.Example
+using Unity.Mathematics;
+
+using Cysharp.Threading.Tasks;
+
+using FofX.Stateful;
+
+using Nessle;
+
+using ObserveThing;
+
+using Outernet.LBEToolkit;
+using Outernet.LBEToolkit.Localization;
+using Outernet.LBEToolkit.StateSynchronization;
+
+using Placeframe.Core;
+using Placeframe.Auth;
+
+using PlaceframeApiClient.Api;
+using PlaceframeApiClient.Client;
+
+using static Nessle.Props;
+
+namespace Outernet.ExampleLBE
 {
     public class PassthroughHttpHandler : DelegatingHandler
     {
@@ -139,6 +149,12 @@ namespace Outernet.LBEToolkit.Example
                         PlayerPrefs.SetString("password", null);
                         PlayerPrefs.Save();
                     }
+                }),
+
+                State.connectedToRoom.Subscribe(connectedToRoom =>
+                {
+                    if (connectedToRoom)
+                        State.menuOpen.value = false;
                 })
 
             );
@@ -167,14 +183,10 @@ namespace Outernet.LBEToolkit.Example
             );
 
             _menu = ExampleUI.MainUI(
-                layout: new()
-                {
-                    localPosition = mainUITransform.ObservableSelect(x => x.position),
-                    localRotation = mainUITransform.ObservableSelect(x => x.rotation)
-                },
-                element: new() { active = State.menuOpen },
                 props: new()
                 {
+                    menuOpen = State.menuOpen,
+                    onMenuOpenToggled = () => State.menuOpen.value = !State.menuOpen.value,
                     username = State.username,
                     password = State.password,
                     logInStatus = State.loginStatus,

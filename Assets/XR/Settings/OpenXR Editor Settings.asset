@@ -15,7 +15,6 @@ MonoBehaviour:
   Keys: 0100000007000000
   Values:
   - featureSets: []
-  - featureSets:
-    - com.magicleap.openxr.featuregroup
+  - featureSets: []
   m_vulkanAdditionalGraphicsQueue: 0
   m_vulkanOffscreenSwapchainNoMainDisplay: 1

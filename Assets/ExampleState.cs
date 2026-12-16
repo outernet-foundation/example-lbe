@@ -1,7 +1,7 @@
 using FofX.Stateful;
 using UnityEngine;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     public enum LoginStatus
     {
@@ -57,6 +57,7 @@ namespace Outernet.LBEToolkit.Example
         public StateValue<Quaternion> localRotation { get; private set; }
         public StateValue<Vector3> localScale { get; private set; }
         public StateValue<Color> color { get; private set; }
+        public StateValue<bool> childOfReferenceFrame { get; private set; }
 
         void IKeyedStateNode<int>.AssignKey(int key)
             => boxId = key;

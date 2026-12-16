@@ -7,7 +7,7 @@ using System;
 using ObserveThing;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     public enum ConnectionStatus
     {
@@ -20,6 +20,9 @@ namespace Outernet.LBEToolkit.Example
     {
         public struct MainUIProps
         {
+            public IValueObservable<bool> menuOpen;
+            public Action onMenuOpenToggled;
+
             public IValueObservable<string> username;
             public IValueObservable<string> password;
             public IValueObservable<LoginStatus> logInStatus;
@@ -40,74 +43,108 @@ namespace Outernet.LBEToolkit.Example
 
         public static IControl MainUI(MainUIProps props = default, ElementProps element = default, LayoutProps layout = default)
         {
-            return WorldspaceCanvas(
+            return Canvas(
                 element: element,
                 layout: layout,
                 props: new()
                 {
                     children = List(
-                        Value(Image(
+                        Control(
+                            element: new() { active = props.menuOpen },
                             layout: FillParentProps(),
-                            props: new() { style = { color = Value(new Color(0.17f, 0.17f, 0.17f, 1f)) } }
-                        )),
-                        Operators.ObservableCombineValues(
-                            props.logInStatus,
-                            props.roomConnectionStatus,
-                            (logInStatus, connectionStatus) =>
-                            {
-                                if (logInStatus != LoginStatus.LoggedIn)
-                                {
-                                    return LoginUI(
-                                        layout: FillParentProps(),
-                                        props: new()
+                            children: List(
+                                Value(Image(
+                                    layout: FillParentProps(),
+                                    props: new() { style = { color = Value(new Color(0.17f, 0.17f, 0.17f, 1f)) } }
+                                )),
+                                Operators.ObservableCombineValues(
+                                    props.logInStatus,
+                                    props.roomConnectionStatus,
+                                    (logInStatus, connectionStatus) =>
+                                    {
+                                        if (logInStatus != LoginStatus.LoggedIn)
                                         {
-                                            username = props.username,
-                                            password = props.password,
-                                            logInStatus = props.logInStatus,
-                                            loginError = props.loginError,
-                                            onLoginSelected = props.onLoginSelected
+                                            return LoginUI(
+                                                layout: FillParentProps(),
+                                                props: new()
+                                                {
+                                                    username = props.username,
+                                                    password = props.password,
+                                                    logInStatus = props.logInStatus,
+                                                    loginError = props.loginError,
+                                                    onLoginSelected = props.onLoginSelected
+                                                }
+                                            );
                                         }
-                                    );
-                                }
 
-                                switch (connectionStatus)
-                                {
-                                    case ConnectionStatus.Disconnected:
-                                        return JoinRoomUI(
-                                            layout: FillParentProps(),
-                                            props: new()
-                                            {
-                                                roomName = props.roomName,
-                                                playerName = props.nickname,
-                                                playerColor = props.playerColor,
-                                                playerColors = props.playerColors,
-                                                onJoinRoomSelected = props.onJoinRoomSelected,
-                                                onLogOutSelected = props.onLogOutSelected
-                                            }
-                                        );
+                                        switch (connectionStatus)
+                                        {
+                                            case ConnectionStatus.Disconnected:
+                                                return JoinRoomUI(
+                                                    layout: FillParentProps(),
+                                                    props: new()
+                                                    {
+                                                        roomName = props.roomName,
+                                                        playerName = props.nickname,
+                                                        playerColor = props.playerColor,
+                                                        playerColors = props.playerColors,
+                                                        onJoinRoomSelected = props.onJoinRoomSelected,
+                                                        onLogOutSelected = props.onLogOutSelected
+                                                    }
+                                                );
 
-                                    case ConnectionStatus.Connecting:
-                                        return JoiningRoomUI(
-                                            layout: FillParentProps(),
-                                            props: new() { roomName = props.roomName }
-                                        );
+                                            case ConnectionStatus.Connecting:
+                                                return JoiningRoomUI(
+                                                    layout: FillParentProps(),
+                                                    props: new() { roomName = props.roomName }
+                                                );
 
-                                    case ConnectionStatus.Connected:
-                                        return InRoomUI(
-                                            layout: FillParentProps(),
-                                            props: new()
-                                            {
-                                                roomName = props.roomName,
-                                                onLeaveSelected = () => props.onLeaveRoomSelected?.Invoke()
-                                            }
-                                        );
+                                            case ConnectionStatus.Connected:
+                                                return InRoomUI(
+                                                    layout: FillParentProps(),
+                                                    props: new()
+                                                    {
+                                                        roomName = props.roomName,
+                                                        onLeaveSelected = () => props.onLeaveRoomSelected?.Invoke()
+                                                    }
+                                                );
 
-                                    default:
-                                        throw new Exception($"Unhandled connection status {connectionStatus}");
-                                }
+                                            default:
+                                                throw new Exception($"Unhandled connection status {connectionStatus}");
+                                        }
+                                    }
+                                )
+                                .ObservableCreate(x => x) // do this so the menus will be destroyed when we navigate away
+                            )
+                        ),
+                        Button(
+                            element: new()
+                            {
+                                active = Operators.ObservableCombineValues(
+                                    props.logInStatus,
+                                    props.roomConnectionStatus,
+                                    (loginStatus, roomConnectionStatus) => loginStatus == LoginStatus.LoggedIn && roomConnectionStatus == ConnectionStatus.Connected
+                                )
+                            },
+                            layout: new()
+                            {
+                                pivot = Value(Vector2.one),
+                                anchorMin = Value(Vector2.one),
+                                anchorMax = Value(Vector2.one),
+                                anchoredPosition = Value(new Vector2(-20, -20)),
+                                fitContentHorizontal = Value(UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize)
+                            },
+                            props: new()
+                            {
+                                onClick = () => props.onMenuOpenToggled?.Invoke(),
+                                content = List(
+                                    Text(new()
+                                    {
+                                        value = Value("Menu")
+                                    })
+                                )
                             }
                         )
-                        .ObservableCreate(x => x) // do this so the menus will be destroyed when we navigate away
                     )
                 }
             );

@@ -5,7 +5,7 @@ using System;
 using Nessle;
 using TMPro;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     public class AvatarView : MonoBehaviour
     {

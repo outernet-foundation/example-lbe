@@ -5,7 +5,7 @@ using System;
 using Nessle;
 using System.Collections.Generic;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     public class SceneViewManager : MonoBehaviour
     {

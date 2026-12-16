@@ -101,7 +101,7 @@
     },
     "com.unity.editorcoroutines": {
       "version": "1.0.0",
-      "depth": 3,
+      "depth": 2,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
@@ -320,9 +320,22 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.unity.xr.arcore": {
+      "version": "6.0.8",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.xr.core-utils": "2.2.2",
+        "com.unity.xr.management": "4.4.0",
+        "com.unity.xr.arfoundation": "6.0.8",
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.xr.arfoundation": {
-      "version": "6.0.6",
-      "depth": 2,
+      "version": "6.0.8",
+      "depth": 1,
       "source": "registry",
       "dependencies": {
         "com.unity.ugui": "2.0.0",
@@ -361,11 +374,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.xr.interaction.toolkit": {
-      "version": "3.0.10",
-      "depth": 2,
+      "version": "3.0.11",
+      "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.ugui": "1.0.0",
+        "com.unity.ugui": "2.0.0",
         "com.unity.modules.xr": "1.0.0",
         "com.unity.inputsystem": "1.8.1",
         "com.unity.mathematics": "1.2.6",
@@ -373,15 +386,6 @@
         "com.unity.modules.imgui": "1.0.0",
         "com.unity.xr.core-utils": "2.2.3",
         "com.unity.modules.physics": "1.0.0"
-      },
-      "url": "https://packages.unity.com"
-    },
-    "com.unity.xr.interactionsubsystems": {
-      "version": "2.0.0",
-      "depth": 2,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.modules.subsystems": "1.0.0"
       },
       "url": "https://packages.unity.com"
     },
@@ -404,19 +408,6 @@
         "com.unity.xr.core-utils": "2.2.1",
         "com.unity.modules.subsystems": "1.0.0",
         "com.unity.xr.legacyinputhelpers": "2.1.11"
-      },
-      "url": "https://packages.unity.com"
-    },
-    "com.unity.xr.openxr": {
-      "version": "1.16.1",
-      "depth": 2,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.inputsystem": "1.6.3",
-        "com.unity.xr.core-utils": "2.3.0",
-        "com.unity.xr.management": "4.4.0",
-        "com.unity.modules.androidjni": "1.0.0",
-        "com.unity.xr.legacyinputhelpers": "2.1.2"
       },
       "url": "https://packages.unity.com"
     },
@@ -573,7 +564,7 @@
       "url": "https://package.openupm.com"
     },
     "org.outernet.lbetoolkit": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/Core#612b5a3b85f7e620e14030671f3441b297e2112c",
+      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/Core#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -584,10 +575,10 @@
         "org.outernet.placeframe.apiclient": "2.0.0-dev.1531",
         "com.unity.mathematics": "1.3.2"
       },
-      "hash": "612b5a3b85f7e620e14030671f3441b297e2112c"
+      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
     },
     "org.outernet.lbetoolkit.citymesh": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/CityMesh#612b5a3b85f7e620e14030671f3441b297e2112c",
+      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/CityMesh#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -597,10 +588,10 @@
         "org.outernet.placeframe": "2.0.0-dev.1531",
         "com.unity.mathematics": "1.3.2"
       },
-      "hash": "612b5a3b85f7e620e14030671f3441b297e2112c"
+      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
     },
     "org.outernet.lbetoolkit.livekit": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/LiveKit#612b5a3b85f7e620e14030671f3441b297e2112c",
+      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/LiveKit#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -608,23 +599,7 @@
         "org.outernet.lbetoolkit": "0.0.0+local",
         "io.livekit.livekit-sdk": "2.1.1"
       },
-      "hash": "612b5a3b85f7e620e14030671f3441b297e2112c"
-    },
-    "org.outernet.magicleap-unitysdk": {
-      "version": "2.0.0-dev.1531",
-      "depth": 1,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.burst": "1.8.9",
-        "com.unity.xr.openxr": "1.13.0",
-        "com.unity.collections": "2.2.1",
-        "com.unity.inputsystem": "1.8.2",
-        "com.unity.xr.arfoundation": "5.1.0",
-        "com.unity.modules.androidjni": "1.0.0",
-        "com.unity.xr.interaction.toolkit": "2.1.0",
-        "com.unity.xr.interactionsubsystems": "2.0.0"
-      },
-      "url": "https://registry.npmjs.org"
+      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
     },
     "org.outernet.placeframe": {
       "version": "2.0.0-dev.1531",
@@ -655,16 +630,7 @@
       },
       "url": "https://registry.npmjs.org"
     },
-    "org.outernet.placeframe.auth": {
-      "version": "2.0.0-dev.1531",
-      "depth": 1,
-      "source": "registry",
-      "dependencies": {
-        "com.cysharp.unitask": "2.5.10"
-      },
-      "url": "https://registry.npmjs.org"
-    },
-    "org.outernet.placeframe.magicleap": {
+    "org.outernet.placeframe.arfoundation": {
       "version": "2.0.0-dev.1531",
       "depth": 0,
       "source": "registry",
@@ -673,7 +639,16 @@
         "com.cysharp.r3": "1.2.9",
         "com.cysharp.unitask": "2.5.11",
         "org.outernet.placeframe": "2.0.0-dev.1531",
-        "org.outernet.magicleap-unitysdk": "2.0.0-dev.1531"
+        "com.unity.xr.arfoundation": "6.0.6"
+      },
+      "url": "https://registry.npmjs.org"
+    },
+    "org.outernet.placeframe.auth": {
+      "version": "2.0.0-dev.1531",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {
+        "com.cysharp.unitask": "2.5.10"
       },
       "url": "https://registry.npmjs.org"
     },

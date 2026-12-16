@@ -2,7 +2,7 @@ using System;
 using ObserveThing;
 using UnityEngine;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     [ExecuteAlways]
     public class BoxView : MonoBehaviour
@@ -27,7 +27,11 @@ namespace Outernet.LBEToolkit.Example
             if (!Application.isPlaying)
                 return;
 
-            _grabbable.firstSelectEntered.AddListener(_ => _state.ownerId.value = ExampleLBE.State.playerId.value);
+            _grabbable.firstSelectEntered.AddListener(_ =>
+            {
+                _state.ownerId.value = ExampleLBE.State.playerId.value;
+                _state.childOfReferenceFrame.value = true;
+            });
             _grabbable.lastSelectExited.AddListener(_ =>
             {
                 if (_state.ownerId.value == ExampleLBE.State.playerId.value)
@@ -113,6 +117,11 @@ namespace Outernet.LBEToolkit.Example
 
             _subscriptions = new ComposedDisposable(
                 _state.color.Subscribe(SetColor),
+                _state.childOfReferenceFrame.Subscribe(childOfReferenceFrame =>
+                {
+                    if (childOfReferenceFrame)
+                        transform.SetParent(ExampleLBE.ReferenceFrame);
+                }),
                 Operators.ObservableCombineValues(ExampleLBE.State.playerId, _state.ownerId).Subscribe(x =>
                 {
                     if (x.Item1 == 0)

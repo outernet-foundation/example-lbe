@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Outernet.LBEToolkit.Example
+namespace Outernet.ExampleLBE
 {
     public class RingAnimator : MonoBehaviour
     {

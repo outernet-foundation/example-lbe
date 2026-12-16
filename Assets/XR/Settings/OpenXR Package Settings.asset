@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MagicLeapMarkerUnderstandingFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Marker Understanding
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_markerunderstanding
@@ -22,6 +23,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &-9009738728341972009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,6 +83,7 @@ MonoBehaviour:
   m_Name: MagicLeapMeshingFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Meshing Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_mesh_detection
@@ -90,6 +93,11 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  currentMode: 0
+  meshBoundsOrigin: {x: 0, y: 0, z: 0}
+  meshBoundsScale: {x: 0, y: 0, z: 0}
+  meshBoundsRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &-8115182733130928900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,6 +111,7 @@ MonoBehaviour:
   m_Name: MagicLeapPixelSensorFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Pixel Sensor
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_pixel_sensor
@@ -112,6 +121,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  pathsFetched: 0
 --- !u!114 &-8080015531101916504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,6 +224,7 @@ MonoBehaviour:
   m_Name: MagicLeapPlanesFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Planes Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_planes
@@ -222,6 +234,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &-6990356703726964983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,6 +383,7 @@ MonoBehaviour:
   m_Name: MagicLeapFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Support
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2
@@ -380,9 +394,12 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
   perceptionSnapshots: 0
   farClipPolicy: 2
   nearClipPolicy: 1
+  sessionState: 0
+  playerLoopRegistered: 0
 --- !u!114 &-5592066317310412152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,6 +413,7 @@ MonoBehaviour:
   m_Name: MagicLeapSpatialAnchorsFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Spatial Anchor Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_spatialanchor
@@ -405,6 +423,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &-5422484158538385971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,17 +444,6 @@ MonoBehaviour:
   - {fileID: -4213735342062198561}
   - {fileID: -4350684783942605412}
   - {fileID: 2708400596251727686}
-  - {fileID: 6344260889937871580}
-  - {fileID: 6127508130338824824}
-  - {fileID: -4496584359295222360}
-  - {fileID: 3395718865617959334}
-  - {fileID: 7789478533448215193}
-  - {fileID: -2309976886124524063}
-  - {fileID: -4095728073589141686}
-  - {fileID: -5592066317310412152}
-  - {fileID: 5033277160497564003}
-  - {fileID: -5917922397268686914}
-  - {fileID: 5653848156567911774}
   - {fileID: -7793672157231869146}
   - {fileID: -6151413811421671233}
   - {fileID: 187862828078624894}
@@ -447,14 +455,6 @@ MonoBehaviour:
   - {fileID: -6990356703726964983}
   - {fileID: 1825408858990616284}
   - {fileID: -8032897225882560346}
-  - {fileID: 5802093459240276492}
-  - {fileID: -2794782181304129480}
-  - {fileID: 8812754579746370139}
-  - {fileID: -3696266476160069523}
-  - {fileID: -2878154798328705124}
-  - {fileID: -8197777680590650296}
-  - {fileID: 4814154320850175194}
-  - {fileID: -337003731667332408}
   - {fileID: -6245031684133013717}
   customLoaderName: 
   m_renderMode: 1
@@ -480,6 +480,7 @@ MonoBehaviour:
   m_Name: MagicLeapMeshingFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Meshing Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_mesh_detection
@@ -489,6 +490,11 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  currentMode: 0
+  meshBoundsOrigin: {x: 0, y: 0, z: 0}
+  meshBoundsScale: {x: 0, y: 0, z: 0}
+  meshBoundsRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &-4496584359295222360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,6 +508,7 @@ MonoBehaviour:
   m_Name: MagicLeapPhysicalOcclusionFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Physical Occlusion
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_physical_occlusion
@@ -511,6 +518,9 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  enabledOcclusionSources: 0
+  <EnableOcclusion>k__BackingField: 0
 --- !u!114 &-4490329909685699036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -590,6 +600,7 @@ MonoBehaviour:
   m_Name: MagicLeapSecondaryViewSupportFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Secondary View
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.secondary_view_configuration
@@ -599,6 +610,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  secondaryViewActive: 0
 --- !u!114 &-4048018491257095296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,6 +625,7 @@ MonoBehaviour:
   m_Name: MagicLeapEyeTrackerFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Eye Tracker
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_eyetracker
@@ -621,6 +635,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  eyeTracker: 0
 --- !u!114 &-3696266476160069523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -634,6 +650,7 @@ MonoBehaviour:
   m_Name: MagicLeapMarkerUnderstandingFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Marker Understanding
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_markerunderstanding
@@ -643,6 +660,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &-3217457533968504939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +674,7 @@ MonoBehaviour:
   m_Name: MagicLeapFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Support
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2
@@ -666,9 +685,12 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
   perceptionSnapshots: 0
   farClipPolicy: 2
   nearClipPolicy: 1
+  sessionState: 0
+  playerLoopRegistered: 0
 --- !u!114 &-3198719534011693148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -704,6 +726,7 @@ MonoBehaviour:
   m_Name: MagicLeapPhysicalOcclusionFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Physical Occlusion
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_physical_occlusion
@@ -713,6 +736,9 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  enabledOcclusionSources: 0
+  <EnableOcclusion>k__BackingField: 0
 --- !u!114 &-3063314614220414649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -771,6 +797,7 @@ MonoBehaviour:
   m_Name: MagicLeapUserCalibrationFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 User Calibration
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_usercalibration
@@ -780,6 +807,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &-2794782181304129480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -793,6 +821,7 @@ MonoBehaviour:
   m_Name: MagicLeapFacialExpressionFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Facial Expression
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_facialexpression
@@ -802,6 +831,9 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  facialExpressionClient: 0
+  validClientCreated: 0
 --- !u!114 &-2580175077699420595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -859,6 +891,7 @@ MonoBehaviour:
   m_Name: MagicLeapReprojectionFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Reprojection
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_reprojection
@@ -868,6 +901,10 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  reprojectionModes: []
+  enableReprojection: 0
+  shouldAppendPlaneInfo: 0
 --- !u!114 &-2121981874892760168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -915,15 +952,6 @@ MonoBehaviour:
   - {fileID: 7320275705205201482}
   - {fileID: 456046978852027719}
   - {fileID: -7528359899748644880}
-  - {fileID: 4631965894855515804}
-  - {fileID: 6688564747037304086}
-  - {fileID: -3189883396919091286}
-  - {fileID: 8703962303714867802}
-  - {fileID: 4322341635381013654}
-  - {fileID: 1188911462297031776}
-  - {fileID: 5737693940524944458}
-  - {fileID: 7948852068684773235}
-  - {fileID: -3217457533968504939}
   - {fileID: 98822507372277177}
   - {fileID: 2897129546219752651}
   - {fileID: -4490329909685699036}
@@ -935,13 +963,6 @@ MonoBehaviour:
   - {fileID: 152727921431124775}
   - {fileID: -2932029056027200293}
   - {fileID: 2114415475397383802}
-  - {fileID: -4048018491257095296}
-  - {fileID: 507350145667313192}
-  - {fileID: 327380963248086961}
-  - {fileID: -9171604795161991376}
-  - {fileID: -4504168109503507702}
-  - {fileID: -8115182733130928900}
-  - {fileID: -7379190139487192995}
   - {fileID: -6426383770815419179}
   customLoaderName: 
   m_renderMode: 0
@@ -989,6 +1010,7 @@ MonoBehaviour:
   m_Name: MagicLeapPlanesFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Planes Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_planes
@@ -998,6 +1020,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1118,6 +1141,7 @@ MonoBehaviour:
   m_Name: MagicLeapLightEstimationFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Light Estimation
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_lightestimation
@@ -1127,6 +1151,11 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  lightEstimation: 0
+  lastEstimateQueryTimeNanoSeconds: 0
+  lightEstimationReady: 0
+  <LightEstimationCreated>k__BackingField: 0
 --- !u!114 &456046978852027719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1162,6 +1191,7 @@ MonoBehaviour:
   m_Name: MagicLeapFacialExpressionFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Facial Expression
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_facialexpression
@@ -1171,6 +1201,9 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  facialExpressionClient: 0
+  validClientCreated: 0
 --- !u!114 &1080524211850509565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1208,6 +1241,7 @@ MonoBehaviour:
   m_Name: MagicLeapSecondaryViewSupportFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Secondary View
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.secondary_view_configuration
@@ -1217,6 +1251,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  secondaryViewActive: 0
 --- !u!114 &1370028650584671077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1390,6 +1426,7 @@ MonoBehaviour:
   m_Name: MagicLeapReferenceSpacesFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Reference Spaces
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.reference_spaces
@@ -1399,6 +1436,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &3873298034451601260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1472,6 +1510,7 @@ MonoBehaviour:
   m_Name: MagicLeapReprojectionFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Reprojection
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_reprojection
@@ -1481,6 +1520,10 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  reprojectionModes: []
+  enableReprojection: 0
+  shouldAppendPlaneInfo: 0
 --- !u!114 &4631965894855515804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1494,6 +1537,7 @@ MonoBehaviour:
   m_Name: MagicLeapControllerProfile Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Controller Interaction Profile
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.input.ml2controllerprofile
@@ -1516,6 +1560,7 @@ MonoBehaviour:
   m_Name: MagicLeapPixelSensorFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Pixel Sensor
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_pixel_sensor
@@ -1525,6 +1570,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  pathsFetched: 0
 --- !u!114 &5033277160497564003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1538,6 +1585,7 @@ MonoBehaviour:
   m_Name: MagicLeapSpatialAnchorsStorageFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Spatial Anchors Storage
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_spatialanchorstorage
@@ -1547,6 +1595,10 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  anchorsFeature: {fileID: 0}
+  startedSpatialAnchorStorage: 0
+  storageHandle: 0
 --- !u!114 &5627030242384199823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1582,6 +1634,7 @@ MonoBehaviour:
   m_Name: MagicLeapSystemNotificationsFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 System Notification Control
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_systemnotification
@@ -1591,6 +1644,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &5737693940524944458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1604,6 +1658,7 @@ MonoBehaviour:
   m_Name: MagicLeapSpatialAnchorsFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Spatial Anchor Subsystem
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_spatialanchor
@@ -1613,6 +1668,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &5767868829248619043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1648,6 +1704,7 @@ MonoBehaviour:
   m_Name: MagicLeapEyeTrackerFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Eye Tracker
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_eyetracker
@@ -1657,6 +1714,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  eyeTracker: 0
 --- !u!114 &5900989404237375210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1692,6 +1751,7 @@ MonoBehaviour:
   m_Name: MagicLeapLocalizationMapFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Localization Maps
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_localizationmap
@@ -1701,6 +1761,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  localizationMapSpace: 0
 --- !u!114 &6139386071863198678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1736,6 +1798,7 @@ MonoBehaviour:
   m_Name: MagicLeapControllerProfile Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Controller Interaction Profile
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.input.ml2controllerprofile
@@ -1758,6 +1821,7 @@ MonoBehaviour:
   m_Name: MagicLeapLocalizationMapFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Localization Maps
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_localizationmap
@@ -1767,6 +1831,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  localizationMapSpace: 0
 --- !u!114 &7048044707151893288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1824,6 +1890,7 @@ MonoBehaviour:
   m_Name: MagicLeapRenderingExtensionsFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Rendering Extensions
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.rendering_extensions
@@ -1833,12 +1900,14 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
   defaultBlendModeSelection: 2
   FocusDistance: 0
   UseProtectedSurface: 0
   UseVignetteMode: 0
   GlobalDimmerEnabled: 0
   GlobalDimmerValue: 0
+  requestedBlendMode: 2
 --- !u!114 &7948852068684773235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1852,6 +1921,7 @@ MonoBehaviour:
   m_Name: MagicLeapSpatialAnchorsStorageFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Spatial Anchors Storage
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_spatialanchorstorage
@@ -1861,6 +1931,10 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  anchorsFeature: {fileID: 0}
+  startedSpatialAnchorStorage: 0
+  storageHandle: 0
 --- !u!114 &8497486772566140361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1898,6 +1972,7 @@ MonoBehaviour:
   m_Name: MagicLeapReferenceSpacesFeature Standalone
   m_EditorClassIdentifier: 
   m_enabled: 1
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Reference Spaces
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.reference_spaces
@@ -1907,6 +1982,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
 --- !u!114 &8709426247701555455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1955,6 +2031,7 @@ MonoBehaviour:
   m_Name: MagicLeapLightEstimationFeature Android
   m_EditorClassIdentifier: 
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: Magic Leap 2 Light Estimation
   version: 1.0.0
   featureIdInternal: com.magicleap.openxr.feature.ml2_lightestimation
@@ -1964,3 +2041,8 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+  <SessionState>k__BackingField: 0
+  lightEstimation: 0
+  lastEstimateQueryTimeNanoSeconds: 0
+  lightEstimationReady: 0
+  <LightEstimationCreated>k__BackingField: 0
