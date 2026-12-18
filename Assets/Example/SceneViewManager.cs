@@ -26,7 +26,7 @@ namespace Outernet.ExampleLBE
 
             _subscriptions = new ComposedDisposable(
 
-                ExampleLBE.State.synchronizedState.players.Subscribe(
+                ExampleLBE.State.room.players.Subscribe(
                     onAdd: kvp =>
                     {
                         var instance = Instantiate(avatarViewPrefab, ExampleLBE.ReferenceFrame);
@@ -41,7 +41,7 @@ namespace Outernet.ExampleLBE
                     }
                 ),
 
-                ExampleLBE.State.synchronizedState.boxes.Subscribe(
+                ExampleLBE.State.room.boxes.Subscribe(
                     onAdd: kvp =>
                     {
                         if (kvp.Key < 0)
@@ -59,7 +59,7 @@ namespace Outernet.ExampleLBE
                     }
                 ),
 
-                ExampleLBE.State.synchronizedState.players.ObservableTrack(ExampleLBE.State.playerId)
+                ExampleLBE.State.room.players.ObservableTrack(ExampleLBE.State.playerId)
                     .Subscribe(x => _localPlayer = x.keyPresent ? x.value : default),
 
                 ExampleLBE.State.connectedToRoom.Subscribe(connected =>
@@ -74,7 +74,7 @@ namespace Outernet.ExampleLBE
                             var id = -(i + 1);
                             var view = _contentInstance.boxes[i];
 
-                            if (!ExampleLBE.State.synchronizedState.boxes.ContainsKey(id))
+                            if (!ExampleLBE.State.room.boxes.ContainsKey(id))
                             {
                                 Destroy(view.gameObject);
                                 continue;

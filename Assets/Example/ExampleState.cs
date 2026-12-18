@@ -1,5 +1,6 @@
 using FofX.Stateful;
 using UnityEngine;
+using Outernet.LBEToolkit.StateSynchronization;
 
 namespace Outernet.ExampleLBE
 {
@@ -15,23 +16,28 @@ namespace Outernet.ExampleLBE
     {
         public StateValue<string> username { get; private set; }
         public StateValue<string> password { get; private set; }
-        public StateValue<string> loginError { get; private set; }
+
+        public StateValue<bool> loginRequested { get; private set; }
         public StateValue<LoginStatus> loginStatus { get; private set; }
+        public StateValue<string> loginError { get; private set; }
 
         public StateValue<string> nickname { get; private set; }
         public StateValue<Color> playerColor { get; private set; }
         public StateValue<string> roomName { get; private set; }
-        public StateValue<bool> shouldBeConnectedToRoom { get; private set; }
+
+        public StateValue<bool> roomConnectionRequested { get; private set; }
         public StateValue<bool> connectedToRoom { get; private set; }
         public StateValue<string> connectionError { get; private set; }
+
         public StateValue<int> playerId { get; private set; }
         public StateValue<int> hostId { get; private set; }
         public StateValue<bool> menuOpen { get; private set; }
         public StateValue<double> roomTime { get; private set; }
-        public SynchronizedState synchronizedState { get; private set; }
+
+        public RoomState room { get; private set; }
     }
 
-    public class SynchronizedState : StateObject
+    public class RoomState : StateObject
     {
         public StateDictionary<int, PlayerData> players { get; private set; }
         public StateDictionary<int, BoxState> boxes { get; private set; }

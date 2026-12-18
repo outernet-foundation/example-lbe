@@ -564,21 +564,21 @@
       "url": "https://package.openupm.com"
     },
     "org.outernet.lbetoolkit": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/Core#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
+      "version": "1.1.0-dev.94",
       "depth": 0,
-      "source": "git",
+      "source": "registry",
       "dependencies": {
         "com.fofx.stateful": "1.1.1-dev.94",
         "com.cysharp.unitask": "2.5.11",
+        "com.unity.mathematics": "1.3.2",
         "org.outernet.placeframe": "2.0.0-dev.1531",
         "org.outernet.placeframe.auth": "2.0.0-dev.1531",
-        "org.outernet.placeframe.apiclient": "2.0.0-dev.1531",
-        "com.unity.mathematics": "1.3.2"
+        "org.outernet.placeframe.apiclient": "2.0.0-dev.1531"
       },
-      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
+      "url": "https://registry.npmjs.org"
     },
     "org.outernet.lbetoolkit.citymesh": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/CityMesh#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
+      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/CityMesh#638b0cd3e2898a8dd639d21764d5b90a3da132da",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -588,18 +588,18 @@
         "org.outernet.placeframe": "2.0.0-dev.1531",
         "com.unity.mathematics": "1.3.2"
       },
-      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
+      "hash": "638b0cd3e2898a8dd639d21764d5b90a3da132da"
     },
     "org.outernet.lbetoolkit.livekit": {
-      "version": "https://github.com/outernet-foundation/lbe-toolkit.git?path=/outernet-lbe-toolkit-unity/Assets/Package/LiveKit#cad08829a5e15e9116e5e94de55d00c1f43a7d7e",
+      "version": "1.1.0-dev.94",
       "depth": 0,
-      "source": "git",
+      "source": "registry",
       "dependencies": {
         "com.cysharp.unitask": "2.5.11",
-        "org.outernet.lbetoolkit": "0.0.0+local",
-        "io.livekit.livekit-sdk": "2.1.1"
+        "io.livekit.livekit-sdk": "2.1.1",
+        "org.outernet.lbetoolkit": "1.1.0-dev.94"
       },
-      "hash": "cad08829a5e15e9116e5e94de55d00c1f43a7d7e"
+      "url": "https://registry.npmjs.org"
     },
     "org.outernet.placeframe": {
       "version": "2.0.0-dev.1531",

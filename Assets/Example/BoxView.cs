@@ -113,7 +113,7 @@ namespace Outernet.ExampleLBE
         public void Setup(int boxId)
         {
             _grabbable.referenceFrame = ExampleLBE.ReferenceFrame;
-            _state = ExampleLBE.State.synchronizedState.boxes[boxId];
+            _state = ExampleLBE.State.room.boxes[boxId];
 
             _subscriptions = new ComposedDisposable(
                 _state.color.Subscribe(SetColor),
@@ -152,7 +152,7 @@ namespace Outernet.ExampleLBE
 
         public void WriteInitialState(int boxId)
         {
-            var boxState = ExampleLBE.State.synchronizedState.boxes.GetOrAdd(boxId);
+            var boxState = ExampleLBE.State.room.boxes.GetOrAdd(boxId);
             boxState.localPosition.value = transform.localPosition;
             boxState.localRotation.value = transform.localRotation;
             boxState.localScale.value = transform.localScale;

@@ -38,7 +38,7 @@ namespace Outernet.ExampleLBE
 
         public void Setup(int ownerId)
         {
-            var state = ExampleLBE.State.synchronizedState.players[ownerId];
+            var state = ExampleLBE.State.room.players[ownerId];
             var isMine = ExampleLBE.State.playerId.ObservableSelect(x => x == ownerId);
 
             _subscriptions = new ComposedDisposable(
